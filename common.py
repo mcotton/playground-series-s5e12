@@ -124,6 +124,33 @@ def make_new_features(df):
                     pass   
 
 
+    # making some new features because it is so based on family history
+
+    df['fh_high_bmi'] = (df['family_history_diabetes'] == 1) & (df['bmi'] > 30)
+    df['fh_high_bp'] = (df['family_history_diabetes'] == 1) & (df['systolic_bp'] > 140)
+    df['fh_low_activity'] = (df['family_history_diabetes'] == 1) & (df['physical_activity_minutes_per_week'] < 150)
+
+    df['fh_high_bmi'] = df['fh_high_bmi'].apply(lambda x: int(x))
+    df['fh_high_bp'] = df['fh_high_bp'].apply(lambda x: int(x))
+    df['fh_low_activity'] = df['fh_low_activity'].apply(lambda x: int(x))
+
+    df['fh_x_bmi'] = df['family_history_diabetes'] * df['bmi']
+    df['fh_x_age'] = df['family_history_diabetes'] * df['age']
+    df['fh_x_cholesterol'] = df['family_history_diabetes'] * df['cholesterol_total']
+
+    df['no_fh_high_bmi'] = (df['family_history_diabetes'] == 0) & (df['bmi'] > 30)
+    df['no_fh_high_bp'] = (df['family_history_diabetes'] == 0) & (df['systolic_bp'] > 140)
+    df['no_fh_low_activity'] = (df['family_history_diabetes'] == 0) & (df['physical_activity_minutes_per_week'] < 150)
+
+    df['no_fh_high_bmi'] = df['no_fh_high_bmi'].apply(lambda x: int(x))
+    df['no_fh_high_bp'] = df['no_fh_high_bp'].apply(lambda x: int(x))
+    df['no_fh_low_activity'] = df['no_fh_low_activity'].apply(lambda x: int(x))
+
+
+    # df['no_fh_risk_score'] = (
+    #     (1 - df['family_history_diabetes']) *
+    #     (df['bmi'] / 30 + df['age'] / 50 + df['systolic_bp'] / 120) / 3
+    # )
 
 
     return df
