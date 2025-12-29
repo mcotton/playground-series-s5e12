@@ -2,7 +2,7 @@ version: '3'
 
 services:
   jupyter:
-    image: quay.io/jupyter/scipy-notebook:2025-04-04
+    image: quay.io/jupyter/scipy-notebook:latest
     volumes:
       - .:/home/jovyan/work
       - .local:/.local
