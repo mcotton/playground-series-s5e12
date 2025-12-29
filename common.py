@@ -130,13 +130,6 @@ def make_new_features(df):
     df['fh_x_age'] = df['family_history_diabetes'] * df['age']
     df['fh_x_cholesterol'] = df['family_history_diabetes'] * df['cholesterol_total']
 
-    
-    # df['no_fh_risk_score'] = (
-    #     (1 - df['family_history_diabetes']) *
-    #     (df['bmi'] / 30 + df['age'] / 50 + df['systolic_bp'] / 120) / 3
-    # )
-
-
     return df
 
 def encode_all_the_things(df):
