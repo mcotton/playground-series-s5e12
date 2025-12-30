@@ -130,6 +130,16 @@ def make_new_features(df):
     df['fh_x_age'] = df['family_history_diabetes'] * df['age']
     df['fh_x_cholesterol'] = df['family_history_diabetes'] * df['cholesterol_total']
 
+    # df['pulse_pressure'] = df['systolic_bp'] - df['diastolic_bp']
+
+    df = df.drop([
+            'sleep_hours_per_day',
+            'alcohol_consumption_per_week',
+            'heart_rate',
+            'diastolic_bp',
+            'cardiovascular_history'
+        ], axis=1)
+    
     return df
 
 def encode_all_the_things(df):
